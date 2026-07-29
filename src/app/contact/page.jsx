@@ -5,7 +5,7 @@ import { SiGmail } from "react-icons/si";
 
 const ContactPage = () => {
   return (
-    <section className="min-h-screen bg-[#0A0A0A] text-white px-4 sm:px-6 lg:px-10 py-16 sm:py-20">
+    <section className="bg-[#0A0A0A] text-white px-4 sm:px-6 lg:px-10 pt-8 pb-10 sm:pt-12 sm:pb-14">
       <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 lg:gap-12 items-center">
         {/* Left Content */}
         <div>

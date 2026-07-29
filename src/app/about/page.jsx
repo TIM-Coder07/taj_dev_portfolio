@@ -1,32 +1,65 @@
-'use client';
+"use client";
+
+import { motion } from "framer-motion";
 
 const About = () => {
-    return (
-        <section className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-800 to-slate-900 text-white px-4 sm:px-6 lg:px-10 py-16 sm:py-20">
+  return (
+    <section className="relative bg-[#0f172a] text-white px-4 sm:px-6 lg:px-10 py-12 sm:py-16 overflow-hidden">
+      {/* Glow Background (Hero Consistent) */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 opacity-20 blur-[140px] rounded-full" />
 
-            <div className="max-w-3xl text-center">
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        className="relative max-w-4xl mx-auto text-center bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 sm:p-12 shadow-xl"
+      >
+        {/* Heading */}
+        <h1 className="text-4xl sm:text-5xl font-extrabold mb-6 bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+          About Me
+        </h1>
 
-                {/* Heading */}
-                <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-5 sm:mb-6">
-                    About Me
-                </h1>
+        {/* Paragraph 1 */}
+        <p className="text-gray-300 text-base sm:text-lg leading-relaxed mb-5">
+          I am <span className=" font-semibold">Taj Ibne Masud</span>, a
+          passionate
+          <span className="text-purple-400 font-semibold">
+            Frontend Developer (MERN Stack)
+          </span>
+          focused on building modern, responsive, and user-friendly web
+          applications. I specialize in
+          <span className="">React.js, Next.js, and Express.js</span>, with a
+          strong interest in crafting clean UI/UX and scalable frontend
+          architectures.
+        </p>
 
-                {/* Paragraph 1 */}
-                <p className="text-base sm:text-lg md:text-xl leading-relaxed text-gray-300 mb-4 sm:mb-6">
-                    I’m a front-end web developer who loves building clean and user-friendly websites. I enjoy working with HTML5, CSS3, JavaScript, React.js, Next.js, and Node.js to turn ideas into real projects.
-                </p>
+        {/* Paragraph 2 */}
+        <p className="text-gray-400 text-base sm:text-lg leading-relaxed mb-5">
+          I enjoy transforming ideas into real-world digital products such as
+          e-commerce platforms, dashboards, landing pages, and portfolio
+          websites. My development approach emphasizes performance,
+          accessibility, and reusable component-based design.
+        </p>
 
-                {/* Paragraph 2 */}
-                <p className="text-base sm:text-lg md:text-xl leading-relaxed text-gray-400">
-                    I focus on creating responsive (mobile-friendly), fast, and visually appealing websites with a strong emphasis on UI/UX design and performance optimization. I’m also exploring backend tools like Firebase to build complete full-stack web applications.
-                </p>
-                <p className="text-base sm:text-lg md:text-xl leading-relaxed text-gray-400">
-                    I like learning new things, solving problems, and taking on new challenges. Always improving, one project at a time.
-                </p>
+        {/* Paragraph 3 */}
+        <p className="text-gray-400 text-base sm:text-lg leading-relaxed mb-5">
+          Alongside core development, I actively use AI-assisted tools like
+          ChatGPT, GitHub Copilot, and Cursor to enhance productivity, improve
+          debugging, and streamline workflows while ensuring full understanding
+          of the code I write.
+        </p>
 
-            </div>
-        </section>
-    );
+        {/* Paragraph 4 */}
+        <p className="text-gray-400 text-base sm:text-lg leading-relaxed">
+          My goal is to grow as a{" "}
+          <span className=" font-semibold">professional software engineer</span>{" "}
+          and contribute to impactful products that solve real-world problems
+          while continuously improving my skills in modern web technologies and
+          system design.
+        </p>
+      </motion.div>
+    </section>
+  );
 };
 
 export default About;
