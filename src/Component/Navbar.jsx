@@ -26,7 +26,7 @@ export default function AppNavbar() {
     <header className={`fixed inset-x-0 top-0 z-50 border-b transition-all ${scrolled ? "border-white/10 bg-[#080b10]/90 shadow-lg backdrop-blur-xl" : "border-transparent bg-[#080b10]/60 backdrop-blur-md"}`}>
       <div className="section-shell flex h-[76px] items-center justify-between">
         <Link href="#home" onClick={() => goTo("#home")} className="flex items-center" aria-label="Taj Ibne Masud home">
-          <Image src={logo} alt="Taj Ibne Masud" priority className="h-10 w-auto"/>
+          <Image src={logo} alt="Taj Ibne Masud" priority className="h-35 w-auto"/>
         </Link>
         <nav className="hidden items-center gap-8 md:flex">{navLinks.map((item) => <Link key={item.href} href={item.href} className="nav-link text-sm text-white/60 transition hover:text-[#c6f36a]">{item.label}</Link>)}<Link href="#contact" className="accent-link inline-flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-semibold text-black hover:bg-[#c6f36a]">Let’s talk <ArrowUpRight size={15}/></Link></nav>
         <button type="button" aria-label={isOpen ? "Close menu" : "Open menu"} aria-expanded={isOpen} onClick={() => setIsOpen(!isOpen)} className="grid h-10 w-10 place-items-center rounded-xl border border-white/15 text-white md:hidden">{isOpen ? <X size={20}/> : <Menu size={20}/>}</button>
