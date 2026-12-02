@@ -1,7 +1,65 @@
 @import "tailwindcss";
-@import "@heroui/styles"; 
+@import "@heroui/styles";
+
+:root { color-scheme: dark; --bg: #080b10; --panel: #10151d; --muted: #9aa5b5; --accent: #c6f36a; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body { margin: 0; background: var(--bg); color: #f4f6f8; font-family: Arial, Helvetica, sans-serif; }
+::selection { background: #c6f36a; color: #080b10; }
+* { box-sizing: border-box; }
+.site-grid { background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 56px 56px; mask-image: linear-gradient(to bottom, black, transparent 90%); }
+.eyebrow { color: var(--accent); font-size: .72rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+.section-shell { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+.panel { background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.018)); border: 1px solid rgba(255,255,255,.10); }
+.accent-link { transition: color .2s ease, background .2s ease, transform .2s ease; }
+.accent-link:hover { transform: translateY(-2px); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 
 
-html {
-  scroll-behavior: smooth;
+/* Modern motion system: lightweight CSS + IntersectionObserver, no heavy runtime. */
+@keyframes ambient-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-22px, 18px, 0) scale(1.08); }
 }
+@keyframes portrait-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-9px) rotate(.35deg); }
+}
+@keyframes status-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(198, 243, 106, .35), 0 0 12px #c6f36a; }
+  50% { box-shadow: 0 0 0 7px rgba(198, 243, 106, 0), 0 0 18px #c6f36a; }
+}
+@keyframes shine-sweep {
+  0% { transform: translateX(-160%) skewX(-18deg); }
+  55%, 100% { transform: translateX(260%) skewX(-18deg); }
+}
+@keyframes soft-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.ambient-orb { animation: ambient-drift 11s ease-in-out infinite; will-change: transform; }
+.portrait-float { animation: portrait-float 6s ease-in-out infinite; will-change: transform; }
+.status-pulse { animation: status-pulse 2.4s ease-in-out infinite; }
+.soft-bob { animation: soft-bob 4s ease-in-out infinite; }
+.reveal-on-scroll { opacity: 1; transform: none; }
+.motion-ready .reveal-on-scroll { opacity: 0; transform: translateY(24px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
+.motion-ready .reveal-on-scroll.is-visible { opacity: 1; transform: translateY(0); }
+.motion-ready .reveal-on-scroll[data-delay="1"] { transition-delay: 90ms; }
+.motion-ready .reveal-on-scroll[data-delay="2"] { transition-delay: 180ms; }
+.motion-ready .reveal-on-scroll[data-delay="3"] { transition-delay: 270ms; }
+.project-card { transform: translateZ(0); transition: border-color .35s ease, box-shadow .35s ease, background .35s ease; }
+.project-card:hover { box-shadow: 0 18px 55px rgba(0,0,0,.22), 0 0 0 1px rgba(198,243,106,.06); }
+.skill-chip { transition: color .25s ease, border-color .25s ease, background .25s ease, transform .25s ease; }
+.skill-chip:hover { transform: translateY(-3px); background: rgba(198,243,106,.07); }
+.shine-surface { position: relative; isolation: isolate; overflow: hidden; }
+.shine-surface::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 34%; pointer-events: none; background: linear-gradient(90deg, transparent, rgba(255,255,255,.08), transparent); transform: translateX(-160%) skewX(-18deg); }
+.shine-surface:hover::after { animation: shine-sweep .85s ease; }
+@media (prefers-reduced-motion: reduce) {
+  .ambient-orb, .portrait-float, .status-pulse, .soft-bob { animation: none !important; }
+  .motion-ready .reveal-on-scroll { opacity: 1; transform: none; transition: none; }
+  .shine-surface:hover::after { animation: none; }
+}
+
+.nav-link { position: relative; }
+.nav-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: -7px; height: 1px; background: var(--accent); transform: scaleX(0); transform-origin: right; transition: transform .25s ease; }
+.nav-link:hover::after { transform: scaleX(1); transform-origin: left; }

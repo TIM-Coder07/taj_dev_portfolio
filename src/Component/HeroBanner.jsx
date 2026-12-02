@@ -1,148 +1,27 @@
 "use client";
-
-import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
-import { FaDribbble, FaFacebook, FaLinkedinIn, FaTwitter } from "react-icons/fa";
-import { SiGithub } from "react-icons/si";
-import { TypeAnimation } from "react-type-animation";
-import heroImg from "@/assets/sajon2.png";
+import Link from "next/link";
+import { ArrowDownRight, ArrowUpRight, MoveUpRight } from "lucide-react";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
+import heroImg from "@/assets/sajon1.png";
 
-const HeroBanner = () => {
-  return (
-    <section className="relative flex items-center bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white px-4 sm:px-6 lg:px-10 py-10 sm:py-14 lg:py-16 overflow-hidden">
-
-      {/* Background glow */}
-      <div className="absolute inset-0 opacity-20 blur-3xl bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500" />
-
-      <div className="relative max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10 items-center">
-
-        {/* LEFT SIDE */}
-        <motion.div
-          initial={{ opacity: 0, x: -40 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-center md:text-left"
-        >
-          <h3 className="text-xs sm:text-sm uppercase tracking-widest text-gray-400 mb-3 sm:mb-4">
-            Hi there, I’m
-          </h3>
-
-          <TypeAnimation
-            sequence={[
-              "Taj Ibne Masud",
-              2000,
-              "Web Developer",
-              2000,
-              "UI Engineer",
-              2000,
-              "MERN Stack Developer",
-              2000,
-            ]}
-            speed={50}
-            repeat={Infinity}
-            className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-orange-400"
-          />
-
-          {/* ✨ MODERN DESCRIPTION (UPDATED) */}
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.6 }}
-            className="text-sm sm:text-base md:text-lg text-gray-300 leading-relaxed mt-6 sm:mt-8 mb-8 sm:mb-10 max-w-xl mx-auto md:mx-0"
-          >
-            I’m a
-            <span className=" font-medium">
-              Frontend-focused MERN Developer
-            </span>
-            who builds fast, scalable, and visually engaging web applications. I
-            specialize in creating modern interfaces  using
-            
-              React, Next.js, Tailwind CSS
-            
-            along with backend development using 
-            
-              Node.js, Express.js, and MongoDB
-            
-            . I also work with authentication systems like
-            <span className=" font-medium">
-              JWT, Firebase Auth, and Better Auth
-            </span>
-            and build real-world features such as REST APIs, CRUD operations, form
-            handling, protected routes, and role-based UI. My focus is on performance,
-            responsiveness, and delivering smooth user experiences across all devices.
-          </motion.p>
-
-          {/* Buttons */}
-          <div className="flex flex-col sm:flex-row items-center md:items-start gap-4 mb-8 sm:mb-10">
-            <Link
-              href="#contact"
-              className="px-6 py-3 rounded-full bg-white text-black font-semibold hover:bg-gray-200 transition duration-300 w-full sm:w-auto text-center"
-            >
-              Contact Me
-            </Link>
-
-            <a
-              href="https://drive.google.com/file/d/1MoqeCRDa2B2Ssfm_i_FqpUi-b1D-PDpD/view?pli=1"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-6 py-3 rounded-full border border-gray-500 text-white hover:bg-white hover:text-black transition duration-300 w-full sm:w-auto text-center"
-            >
-              Download CV
-            </a>
-          </div>
-
-          {/* Socials */}
-          <div className="flex justify-center md:justify-start gap-5 text-xl">
-            {[
-              {
-                icon: <FaFacebook />,
-                link: "https://www.facebook.com/profile.php?id=100076012159979",
-              },
-              { icon: <FaTwitter />, link: "https://x.com/TIMSajon1" },
-              { icon: <FaDribbble />, link: "https://dribbble.com/Sajon007" },
-              { icon: <SiGithub />, link: "https://github.com/TIM-Coder07" },
-              {
-                icon: <FaLinkedinIn />,
-                link: "https://www.linkedin.com/in/taj-ibne-masud",
-              },
-            ].map((item, i) => (
-              <Link
-                key={i}
-                href={item.link}
-                target="_blank"
-                className="text-gray-400 hover:text-white transition hover:-translate-y-1 duration-300"
-              >
-                {item.icon}
-              </Link>
-            ))}
-          </div>
-        </motion.div>
-
-        {/* RIGHT SIDE IMAGE */}
-        <motion.div
-          initial={{ opacity: 0, x: 40, scale: 0.95 }}
-          animate={{ opacity: 1, x: 0, scale: 1 }}
-          transition={{ duration: 0.7 }}
-          className="relative flex justify-center order-last md:order-0 mt-6 md:mt-0"
-        >
-          <div className="relative w-[240px] sm:w-[280px] md:w-[350px] lg:w-[400px] transition-transform duration-500 hover:scale-[1.02]">
-            <Image
-              src={heroImg}
-              alt="Hero"
-              width={400}
-              height={500}
-              className="rounded-2xl shadow-2xl object-cover w-full h-auto"
-            />
-
-            {/* glow */}
-            <div className="absolute -inset-4 bg-gradient-to-r from-blue-500 to-purple-500 opacity-20 blur-2xl -z-10 rounded-2xl" />
-          </div>
-        </motion.div>
-
+export default function HeroBanner() {
+  return <section className="relative isolate overflow-hidden bg-[#080b10] pb-20 pt-32 sm:pb-28 sm:pt-40" id="home">
+    <div className="site-grid pointer-events-none absolute inset-x-0 top-0 h-[760px] -z-10" /><div className="ambient-orb pointer-events-none absolute -right-28 top-28 -z-10 h-96 w-96 rounded-full bg-[#c6f36a]/10 blur-[110px]" />
+    <div className="section-shell grid items-center gap-12 lg:grid-cols-[1.15fr_.85fr] lg:gap-16">
+      <div className="animate-[fadeUp_.7s_ease-out_both]">
+        <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.035] px-3.5 py-2 text-xs text-white/70"><span className="status-pulse h-2 w-2 rounded-full bg-[#c6f36a] shadow-[0_0_12px_#c6f36a]" /> Open to work</div>
+        <p className="eyebrow mb-5">Hi, I’m Taj Ibne Masud</p>
+        <h1 className="max-w-3xl text-5xl font-semibold leading-[1.03] tracking-[-.055em] sm:text-6xl lg:text-[76px]">I build web apps<br />that are fast and<br /><span className="text-[#c6f36a]">easy to use.</span></h1>
+        <p className="mt-7 max-w-xl text-base leading-8 text-white/55 sm:text-lg">Full-stack developer from Dhaka. I work with React, Next.js, Node.js and MongoDB, from the first screen to the database.</p>
+        <div className="mt-9 flex flex-col gap-3 sm:flex-row"><Link href="#projects" className="accent-link inline-flex items-center justify-center gap-2 rounded-full bg-[#c6f36a] px-6 py-3.5 font-semibold text-[#10150b]">See my projects <ArrowUpRight size={17} /></Link><a href="/Taj_Ibne_Masud_FullStack_Resume.pdf" target="_blank" rel="noreferrer" className="accent-link inline-flex items-center justify-center gap-2 rounded-full border border-white/15 px-6 py-3.5 font-medium text-white hover:border-white/35">View resume <MoveUpRight size={16} /></a></div>
+        <div className="mt-10 flex items-center gap-4 text-sm text-white/45"><span>Find me online</span><span className="h-px w-8 bg-white/15" /><a aria-label="GitHub" href="https://github.com/TIM-Coder07" target="_blank" rel="noreferrer" className="transition hover:text-[#c6f36a]"><FaGithub size={19} /></a><a aria-label="LinkedIn" href="https://www.linkedin.com/in/taj-ibne-masud/" target="_blank" rel="noreferrer" className="transition hover:text-[#c6f36a]"><FaLinkedin size={19} /></a><a href="mailto:sajonwdd72566@gmail.com" className="transition hover:text-[#c6f36a]">Email <ArrowUpRight className="inline" size={13} /></a></div>
       </div>
-    </section>
-  );
-};
-
-export default HeroBanner;
+      <div className="relative mx-auto w-full max-w-[420px] lg:ml-auto">
+        <div className="absolute inset-5 rounded-[2rem] border border-[#c6f36a]/25 rotate-6" /><div className="portrait-float relative overflow-hidden rounded-[2rem] border border-white/10 bg-[#141b24] p-3 shadow-2xl"><div className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem] bg-gradient-to-br from-[#283344] to-[#111720]"><Image src={heroImg} alt="Portrait of Taj Ibne Masud" fill priority sizes="(max-width: 1024px) 80vw, 420px" className="object-cover object-center" /><div className="absolute inset-0 bg-gradient-to-t from-[#080b10]/70 via-transparent to-transparent" /><div className="absolute bottom-5 left-5 right-5 flex items-end justify-between"><div><p className="text-xs uppercase tracking-[.2em] text-[#c6f36a]">Full-Stack Developer</p><p className="mt-1 text-xl font-semibold">Based in Dhaka.</p></div><span className="grid h-11 w-11 place-items-center rounded-full bg-[#c6f36a] text-black"><ArrowDownRight size={21} /></span></div></div></div>
+        <div className="panel soft-bob absolute -bottom-5 -left-6 hidden rounded-2xl px-5 py-4 sm:block"><p className="text-xs text-white/45">MY FOCUS</p><p className="mt-1 text-sm font-semibold">Clean UI · Reliable code</p></div>
+      </div>
+    </div>
+    <style jsx>{`@keyframes fadeUp { from { opacity: 0; transform: translateY(18px) } to { opacity: 1; transform: translateY(0) } }`}</style>
+  </section>;
+}

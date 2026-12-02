@@ -1,112 +1,19 @@
-'use client';
+import { ArrowUpRight, ExternalLink } from "lucide-react";
+import { FaGithub } from "react-icons/fa";
 
-import { motion } from "framer-motion";
+const projects = [
+  { number: "01", title: "Nirapod Bank", type: "Digital banking system", desc: "A banking app with Admin, Staff and Customer roles. Customers transfer money, request deposits and apply for loans. Staff and admins review, approve and track everything from their own dashboards.", stack: ["Next.js", "TypeScript", "Redux Toolkit", "MongoDB", "NextAuth"], liveLink: "https://digital-banking-system.vercel.app", github: "https://github.com/TIM-Coder07/digital-banking-system", tone: "from-lime-300/20 via-emerald-500/10 to-transparent", mark: "NB" },
+  { number: "02", title: "BookNest", type: "Online library platform", desc: "A library platform with separate dashboards for admins, librarians and readers. Librarians add books and handle deliveries, admins approve books and manage users, and readers keep a read list and leave reviews.", stack: ["Next.js", "MongoDB", "Better Auth", "TanStack Query"], liveLink: "https://assignment-10-client-dusky.vercel.app/", github: "https://github.com/TIM-Coder07/assignment-10-client", tone: "from-amber-300/20 via-orange-500/10 to-transparent", mark: "BN" },
+  { number: "03", title: "Fast Basket", type: "E-commerce store", desc: "An online store with product listing, search, filters and category pages, with login and a REST API behind it. Built to stay easy to use on mobile.", stack: ["Next.js", "TypeScript", "Express", "MongoDB"], liveLink: "https://fast-basket.com", github: "", tone: "from-emerald-300/20 via-teal-500/10 to-transparent", mark: "FB" },
+  { number: "04", title: "EduCourse", type: "Tutor booking platform", desc: "A learning platform where students browse tutors, check their details and book sessions. Logged in users can add tutors and manage their own bookings.", stack: ["Next.js", "Express", "MongoDB", "Better Auth"], liveLink: "https://tutor-app-client-theta.vercel.app/", github: "https://github.com/TIM-Coder07/assignment_09_Client", tone: "from-violet-300/20 via-fuchsia-500/10 to-transparent", mark: "EC" },
+  { number: "05", title: "Tiles Gallery", type: "Product showcase", desc: "A tile showroom site with a product gallery, detail pages, and login with profile update. Product data comes from a small API.", stack: ["Next.js", "MongoDB", "Better Auth", "Framer Motion"], liveLink: "https://assignment-08-tiles-gallery-two.vercel.app/", github: "https://github.com/TIM-Coder07/assignment_08", tone: "from-sky-300/20 via-blue-500/10 to-transparent", mark: "TG" },
+  { number: "06", title: "Online Book Shop", type: "Bookstore app", desc: "A book store where readers browse books, open details, and manage a cart, a wishlist and a reading list.", stack: ["React", "React Router", "Tailwind CSS"], liveLink: "https://boipokastore.netlify.app/", github: "https://github.com/TIM-Coder07/Book_Store", tone: "from-rose-300/20 via-pink-500/10 to-transparent", mark: "BS" },
+];
 
-const ProjectsPage = () => {
-  const projects = [
-    {
-      title: "Real Estate Website",
-      desc: "A responsive real estate platform that allows users to explore property listings with a clean and modern interface. It provides an easy browsing experience with smooth navigation and organized property displays.Built using HTML, CSS, and JavaScript, the project focuses on user-friendly design, responsiveness across all device",
-      liveLink: "https://tim-coder07.github.io/Real_State/index.html",
-      github: "https://github.com/TIM-Coder07/Real_State",
-    },
-    {
-      title: "E-commerce UI/UX",
-      desc: "A modern and scalable e-commerce web application designed with a strong focus on user experience and performance. It features a clean UI, smooth navigation, and optimized shopping flow to enhance customer engagement.Built using Next.js and Tailwind CSS, the project integrates secure authentication with better-auth and leverages popular npm packages for improved functionality, responsiveness, and seamless interactions.",
-      tag: "UI/UX",
-      liveLink: "https://fast-basket.vercel.app/",
-      github: "https://github.com/abufahimkhan/fast-basket",
-    },
-    {
-      title: "Tiles Shop",
-      desc: "Tiles gallery project is a responsive web app showcasing tile designs with modern UI filtering options and smooth navigation for enhanced user experience interface display.",
-      liveLink: "https://assignment-08-tiles-gallery-two.vercel.app/",
-      github: "https://github.com/TIM-Coder07/assignment_08",
-    },
-    {
-      title: "Portfolio Site",
-      desc: "A portfolio website is a personal online space where you showcase your skills, projects, experience, and achievements as a developer or professional. It helps clients, recruiters, or visitors quickly understand what you can do and what work you have done.",
-      tag: "Portfolio",
-      liveLink: "https://mern-portfolio-nine-alpha.vercel.app/",
-      github: "https://github.com/TIM-Coder07/Travel-guru",
-    },
-  ];
-
-  return (
-    <section
-      id="projects"
-      className="bg-[#0A0A0A] text-white px-4 sm:px-6 md:px-10 py-16 sm:py-20"
-    >
-      <div className="max-w-6xl mx-auto">
-
-        {/* Heading Animation */}
-        <motion.div
-          initial={{ opacity: 0, y: -30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mb-12 sm:mb-16 text-center"
-        >
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight">
-            My Projects
-          </h1>
-
-          <p className="text-gray-400 mt-4 text-base sm:text-lg max-w-2xl mx-auto">
-            A selection of my recent work and creative explorations.
-          </p>
-        </motion.div>
-
-        {/* Grid */}
-        <div className="grid gap-6 sm:gap-7 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{
-                duration: 0.5,
-                delay: index * 0.1,
-              }}
-              whileHover={{ scale: 1.02 }}
-              className="group relative rounded-2xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-white/20 hover:bg-white/[0.06]"
-            >
-
-              {/* Tag */}
-              <span className="inline-block text-xs font-medium text-orange-400 mb-3">
-                {project.tag}
-              </span>
-
-              {/* Title */}
-              <h2 className="text-lg sm:text-xl font-semibold mb-3 group-hover:text-white">
-                {project.title}
-              </h2>
-
-              {/* Description */}
-              <p className="text-gray-400 text-sm sm:text-base leading-relaxed mb-6">
-                {project.desc}
-              </p>
-
-              {/* CTA */}
-              <div className="flex items-center justify-between">
-                <a
-                  href={project.liveLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="cursor-pointer text-sm font-medium text-white/70 hover:text-white transition"
-                >
-                  Live →
-                </a>
-              </div>
-
-              {/* Glow effect (UNCHANGED) */}
-              <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition duration-300 bg-gradient-to-br from-orange-500/10 to-transparent pointer-events-none" />
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
-
-export default ProjectsPage;
+export default function ProjectsPage() {
+  return <section id="projects" className="border-t border-white/[.06] bg-[#0b0f15] py-24 sm:py-28"><div className="section-shell"><div className="reveal-on-scroll mb-12 flex flex-col justify-between gap-5 sm:flex-row sm:items-end"><div><p className="eyebrow mb-4">Selected work</p><h2 className="text-4xl font-semibold tracking-[-.04em] sm:text-5xl">Things I’ve built<span className="text-[#c6f36a]">.</span></h2></div><p className="max-w-sm text-sm leading-7 text-white/45">Six projects I built from the first screen to the database. Each one has a live link, so you can try it yourself.</p></div>
+    <div className="grid gap-5 md:grid-cols-2">{projects.map(project => <article key={project.number} className="project-card reveal-on-scroll group overflow-hidden rounded-2xl border border-white/10 bg-[#10151d] hover:-translate-y-1 hover:border-white/20" data-delay={String(Number(project.number) % 3 + 1)}><div className={`shine-surface relative flex h-48 items-center justify-center overflow-hidden bg-gradient-to-br ${project.tone} sm:h-56`}><div className="absolute inset-0 opacity-40" style={{backgroundImage:"radial-gradient(circle at 1px 1px, rgba(255,255,255,.15) 1px, transparent 0)",backgroundSize:"22px 22px"}}/><div className="relative grid h-24 w-24 rotate-[-5deg] place-items-center rounded-3xl border border-white/20 bg-black/20 text-4xl font-black tracking-[-.08em] text-white/80 shadow-2xl backdrop-blur transition duration-300 group-hover:rotate-0 group-hover:scale-110">{project.mark}</div><span className="absolute left-5 top-5 font-mono text-xs text-white/40">/{project.number}</span><span className="absolute right-5 top-5 rounded-full border border-white/15 bg-black/20 px-3 py-1.5 text-[11px] text-white/60">{project.type}</span></div>
+      <div className="p-6 sm:p-7"><div className="flex items-start justify-between gap-4"><h3 className="text-2xl font-semibold tracking-tight">{project.title}</h3><a href={project.liveLink} target="_blank" rel="noreferrer" aria-label={`Open ${project.title}`} className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/15 text-white/70 transition hover:border-[#c6f36a] hover:bg-[#c6f36a] hover:text-black"><ArrowUpRight size={18}/></a></div><p className="mt-3 text-sm leading-7 text-white/50">{project.desc}</p><div className="mt-5 flex flex-wrap gap-2">{project.stack.map(tag => <span key={tag} className="rounded-full bg-white/[.05] px-3 py-1.5 text-xs text-white/55">{tag}</span>)}</div><div className="mt-6 flex gap-5 border-t border-white/[.08] pt-5"><a href={project.liveLink} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-medium text-white/70 transition hover:text-[#c6f36a]">Live preview <ExternalLink size={14}/></a>{project.github && <a href={project.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-medium text-white/45 transition hover:text-white"><FaGithub size={15}/> Source code</a>}</div></div>
+    </article>)}</div>
+  </div></section>;
+}

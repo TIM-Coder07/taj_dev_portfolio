@@ -1,65 +1,16 @@
-"use client";
+import { ArrowUpRight, Code2, Gauge, Layers3 } from "lucide-react";
 
-import { motion } from "framer-motion";
+const highlights = [
+  { icon: Code2, title: "Clean code", text: "Reusable components and code that is easy to read and change later." },
+  { icon: Gauge, title: "Fast by default", text: "Responsive pages that load quickly on phones and desktops." },
+  { icon: Layers3, title: "Full stack", text: "UI, APIs, authentication and database, built to work together." },
+];
 
-const About = () => {
-  return (
-    <section className="relative bg-[#0f172a] text-white px-4 sm:px-6 lg:px-10 py-12 sm:py-16 overflow-hidden">
-      {/* Glow Background (Hero Consistent) */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 opacity-20 blur-[140px] rounded-full" />
-
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="relative max-w-4xl mx-auto text-center bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 sm:p-12 shadow-xl"
-      >
-        {/* Heading */}
-        <h1 className="text-4xl sm:text-5xl font-extrabold mb-6 bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
-          About Me
-        </h1>
-
-        {/* Paragraph 1 */}
-        <p className="text-gray-300 text-base sm:text-lg leading-relaxed mb-5">
-          I am <span className=" font-semibold">Taj Ibne Masud</span>, a
-          passionate
-          <span className="text-purple-400 font-semibold">
-            Frontend Developer (MERN Stack)
-          </span>
-          focused on building modern, responsive, and user-friendly web
-          applications. I specialize in
-          <span className="">React.js, Next.js, and Express.js</span>, with a
-          strong interest in crafting clean UI/UX and scalable frontend
-          architectures.
-        </p>
-
-        {/* Paragraph 2 */}
-        <p className="text-gray-400 text-base sm:text-lg leading-relaxed mb-5">
-          I enjoy transforming ideas into real-world digital products such as
-          e-commerce platforms, dashboards, landing pages, and portfolio
-          websites. My development approach emphasizes performance,
-          accessibility, and reusable component-based design.
-        </p>
-
-        {/* Paragraph 3 */}
-        <p className="text-gray-400 text-base sm:text-lg leading-relaxed mb-5">
-          Alongside core development, I actively use AI-assisted tools like
-          ChatGPT, GitHub Copilot, and Cursor to enhance productivity, improve
-          debugging, and streamline workflows while ensuring full understanding
-          of the code I write.
-        </p>
-
-        {/* Paragraph 4 */}
-        <p className="text-gray-400 text-base sm:text-lg leading-relaxed">
-          My goal is to grow as a{" "}
-          <span className=" font-semibold">professional software engineer</span>{" "}
-          and contribute to impactful products that solve real-world problems
-          while continuously improving my skills in modern web technologies and
-          system design.
-        </p>
-      </motion.div>
-    </section>
-  );
-};
-
-export default About;
+export default function About() {
+  return <section id="about" className="relative border-t border-white/[.06] bg-[#0b0f15] py-24 sm:py-28"><div className="section-shell grid gap-12 lg:grid-cols-[.75fr_1.25fr] lg:gap-20">
+    <div className="reveal-on-scroll"><p className="eyebrow mb-5">A little about me</p><h2 className="text-4xl font-semibold leading-tight tracking-[-.04em] sm:text-5xl">From ceramics<br/><span className="text-white/35">to code.</span></h2><a href="mailto:sajonwdd72566@gmail.com" className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-[#c6f36a] hover:text-white">Let’s connect <ArrowUpRight size={16}/></a></div>
+    <div className="reveal-on-scroll" data-delay="1"><p className="text-lg leading-8 text-white/70">I’m <strong className="font-semibold text-white">Taj Ibne Masud</strong>, a full-stack developer from Dhaka. I studied Ceramics Technology, then got hooked on web development and never looked back. Today I build with React, Next.js, Node.js, Express and MongoDB.</p><p className="mt-5 leading-8 text-white/50">I like building things that simply work: pages that load fast, forms that don’t break, and logins that keep data safe. So far I’ve shipped six live projects, including an e-commerce store and a banking system with role-based access. I use AI tools like Cursor and Copilot to move faster, but I review and test the code myself.</p>
+      <div className="mt-9 grid gap-3 sm:grid-cols-3">{highlights.map(({icon: Icon, title, text}) => <article key={title} className="panel reveal-on-scroll rounded-2xl p-5"><Icon size={21} className="text-[#c6f36a]"/><h3 className="mt-4 text-sm font-semibold">{title}</h3><p className="mt-2 text-xs leading-6 text-white/45">{text}</p></article>)}</div>
+    </div>
+  </div></section>;
+}

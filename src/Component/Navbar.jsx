@@ -1,199 +1,36 @@
 "use client";
-
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
-
-import logo from "@/assets/logo1.png";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 
 const navLinks = [
-  { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
-  { label: "Technical Skills", href: "#skills" },
+  { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
   { label: "Contact", href: "#contact" },
 ];
 
-const AppNavbar = () => {
-  /* =====================
-        STATE
-  ===================== */
+export default function AppNavbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const [activeHash, setActiveHash] = useState("#home");
   const [scrolled, setScrolled] = useState(false);
-
-  /* =====================
-        EFFECTS
-  ===================== */
-
-  // Lock scroll when mobile menu open
   useEffect(() => {
-    document.body.style.overflow = isOpen ? "hidden" : "auto";
-  }, [isOpen]);
-
-  // Scroll spy
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-
-      navLinks.forEach((link) => {
-        const section = document.querySelector(link.href);
-        if (!section) return;
-
-        const rect = section.getBoundingClientRect();
-
-        if (rect.top <= 120 && rect.bottom >= 120) {
-          setActiveHash(link.href);
-        }
-      });
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 16);
+    onScroll(); window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  /* =====================
-        HANDLER
-  ===================== */
-
-  const handleNavClick = (e, href) => {
-    e.preventDefault();
-
-    setActiveHash(href);
-    setIsOpen(false);
-
-    const target = document.querySelector(href);
-
-    if (target) {
-      target.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
-    }
-
-    window.history.pushState(null, "", href);
-  };
-
-  /* =====================
-        RENDER LINKS
-  ===================== */
-
-  const renderLinks = (mobile = false) =>
-    navLinks.map(({ label, href }) => {
-      const isActive = activeHash === href;
-
-      return (
-        <li key={label} className={mobile ? "mb-4" : ""}>
-          <Link
-            href={href}
-            onClick={(e) => handleNavClick(e, href)}
-            className={`relative transition font-medium ${mobile
-                ? `text-lg ${isActive
-                  ? "text-orange-400"
-                  : "text-white/70 hover:text-white"
-                }`
-                : `px-4 py-2 text-sm ${isActive
-                  ? "text-orange-400"
-                  : "text-white/60 hover:text-white"
-                }`
-              }`}
-          >
-            {label}
-
-            {/* underline (desktop only) */}
-            {!mobile && (
-              <span
-                className={`absolute left-0 -bottom-1 h-[2px] bg-orange-400 transition-all ${isActive ? "w-full" : "w-0"
-                  }`}
-              />
-            )}
-          </Link>
-        </li>
-      );
-    });
-
-  /* =====================
-        UI
-  ===================== */
-
-  return (
-    <>
-      {/* BACKDROP */}
-      <div
-        onClick={() => setIsOpen(false)}
-        className={`fixed inset-0 z-40 bg-black/50 backdrop-blur-sm transition-opacity sm:hidden ${isOpen
-            ? "opacity-100 visible"
-            : "opacity-0 invisible pointer-events-none"
-          }`}
-      />
-
-      {/* NAVBAR */}
-      <header
-        className={`fixed top-0 left-0 w-full z-50 px-4 py-3 border-b border-white/10 transition-all duration-300 ${scrolled
-            ? "bg-[#070A12]/90 backdrop-blur-xl shadow-lg"
-            : "bg-[#070A12]/60 backdrop-blur-2xl"
-          }`}
-      >
-        <div className="flex items-center justify-between">
-
-          {/* LEFT - MOBILE TOGGLE + LOGO */}
-          <div className="flex items-center gap-3">
-
-            {/* Mobile button */}
-            <button
-              onClick={() => setIsOpen((p) => !p)}
-              className="sm:hidden flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/5 hover:bg-white/10 transition"
-            >
-              <span className="text-white text-2xl leading-none">
-                {isOpen ? "×" : "≡"}
-              </span>
-            </button>
-
-            {/* Logo */}
-            <Link
-              href="#home"
-              onClick={(e) => handleNavClick(e, "#home")}
-              className="flex items-center gap-2"
-            >
-              <Image
-                src={logo}
-                alt="Logo"
-                width={120}
-                height={120}
-                className="rounded-md"
-              />
-            </Link>
-          </div>
-
-          {/* DESKTOP MENU */}
-          <ul className="hidden sm:flex items-center gap-2">
-            {renderLinks(false)}
-          </ul>
-        </div>
-      </header>
-
-      {/* MOBILE MENU */}
-      <aside
-        className={`fixed right-0 top-0 z-50 h-full w-[85%] max-w-[360px] bg-[#070A12] px-6 pt-6 shadow-2xl transition-transform duration-300 sm:hidden ${isOpen ? "translate-x-0" : "translate-x-full"
-          }`}
-      >
-        {/* CLOSE */}
-        <div className="flex justify-end mb-8">
-          <button
-            onClick={() => setIsOpen(false)}
-            className="text-white text-3xl hover:text-orange-400"
-          >
-            ×
-          </button>
-        </div>
-
-        {/* LINKS */}
-        <ul className="flex flex-col">
-          {renderLinks(true)}
-        </ul>
-      </aside>
-    </>
-  );
-};
-
-export default AppNavbar;
+  useEffect(() => { document.body.style.overflow = isOpen ? "hidden" : ""; return () => { document.body.style.overflow = ""; }; }, [isOpen]);
+  const goTo = (href) => { setIsOpen(false); document.querySelector(href)?.scrollIntoView({ behavior: "smooth" }); };
+  return <>
+    <header className={`fixed inset-x-0 top-0 z-50 border-b transition-all ${scrolled ? "border-white/10 bg-[#080b10]/90 shadow-lg backdrop-blur-xl" : "border-transparent bg-[#080b10]/60 backdrop-blur-md"}`}>
+      <div className="section-shell flex h-[76px] items-center justify-between">
+        <Link href="#home" onClick={() => goTo("#home")} className="flex items-center gap-3" aria-label="Taj home">
+          <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#c6f36a] text-sm font-black tracking-tight text-[#10150b]">TI.</span>
+          <span className="text-sm font-semibold tracking-wide">TAJ IBNE MASUD<span className="ml-2 hidden text-xs font-normal text-white/40 sm:inline">/ DEVELOPER</span></span>
+        </Link>
+        <nav className="hidden items-center gap-8 md:flex">{navLinks.map((item) => <Link key={item.href} href={item.href} className="nav-link text-sm text-white/60 transition hover:text-[#c6f36a]">{item.label}</Link>)}<Link href="#contact" className="accent-link inline-flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-semibold text-black hover:bg-[#c6f36a]">Let’s talk <ArrowUpRight size={15}/></Link></nav>
+        <button type="button" aria-label={isOpen ? "Close menu" : "Open menu"} aria-expanded={isOpen} onClick={() => setIsOpen(!isOpen)} className="grid h-10 w-10 place-items-center rounded-xl border border-white/15 text-white md:hidden">{isOpen ? <X size={20}/> : <Menu size={20}/>}</button>
+      </div>
+    </header>
+    {isOpen && <div className="fixed inset-0 z-40 bg-[#080b10] px-6 pb-10 pt-28 md:hidden"><nav className="flex flex-col gap-2">{navLinks.map((item, i) => <Link key={item.href} href={item.href} onClick={() => goTo(item.href)} className="flex items-center justify-between border-b border-white/10 py-5 text-2xl font-semibold">{item.label}<span className="text-sm text-[#c6f36a]">0{i + 1}</span></Link>)}<Link href="#contact" onClick={() => goTo("#contact")} className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-[#c6f36a] px-5 py-4 font-semibold text-black">Start a conversation <ArrowUpRight size={18}/></Link></nav></div>}
+  </>;
+}
